@@ -15,4 +15,11 @@ filename, so bookmarking/re-clicking a link always gets the newest APK — the U
 2. Open the link **on the phone**, download, and install. If Android warns about the source, allow "install from this source".
 3. All apps point at the production system and require valid TicketPakistan credentials.
 
-_Current versions: Customer 7 · Staff 8 · Scanner 4._
+_Current versions: Customer 1.0.1 · Staff 1.0.1 · Scanner 1.0.1. The versions they replaced are kept on the
+[same release](https://github.com/FazalMahmoodKhan/tp-app-downloads/releases/tag/apps) as `tp-<app>-1.0.0.apk`._
+
+## Releasing a new build
+
+Run **Actions → Release apps** with the build's expo.dev address and its SHA-256. It checks the file, keeps the
+current one under its version number, and moves the fixed link to the new build. If a run stops partway, run it
+again with the same values.

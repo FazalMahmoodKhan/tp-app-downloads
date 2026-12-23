@@ -1,0 +1,49 @@
+name: Release apps
+
+# Puts new builds behind the fixed download links on the "apps" release.
+# Started by hand only. The version being replaced stays there as tp-<app>-<version>.apk.
+on:
+  workflow_dispatch:
+    inputs:
+      replaced_version:
+        description: Version being replaced, used to name the kept copies (for example 1.0.0)
+        required: true
+      customer_url:
+        description: Customer build address on expo.dev (leave empty to skip)
+      customer_sha256:
+        description: Customer file SHA-256
+      staff_url:
+        description: Staff build address on expo.dev (leave empty to skip)
+      staff_sha256:
+        description: Staff file SHA-256
+      scanner_url:
+        description: Scanner build address on expo.dev (leave empty to skip)
+      scanner_sha256:
+        description: Scanner file SHA-256
+
+permissions:
+  contents: write
+
+concurrency:
+  group: release-apps
+  cancel-in-progress: false
+
+jobs:
+  release:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - run: bash scripts/release-apps.sh
+        env:
+          GH_TOKEN: ${{ github.token }}
+          GH_REPO: ${{ github.repository }}
+          REPLACED_VERSION: ${{ inputs.replaced_version }}
+          CUSTOMER_URL: ${{ inputs.customer_url }}
+          CUSTOMER_SHA256: ${{ inputs.customer_sha256 }}
+          STAFF_URL: ${{ inputs.staff_url }}
+          STAFF_SHA256: ${{ inputs.staff_sha256 }}
+          SCANNER_URL: ${{ inputs.scanner_url }}
+          SCANNER_SHA256: ${{ inputs.scanner_sha256 }}
